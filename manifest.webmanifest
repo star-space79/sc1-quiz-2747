@@ -1,0 +1,18 @@
+{
+  "name": "스타1 브루드워 퀴즈 & 도감",
+  "short_name": "스타1 퀴즈",
+  "description": "스타크래프트 브루드 워 유닛, 건물, 업그레이드, 심시티 틈, 스플래쉬, 전투 메커니즘 모바일 암기 퀴즈 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d16",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
