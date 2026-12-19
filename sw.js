@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sc1-quiz-v1';
+const CACHE_NAME = 'sc1-quiz-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -20,9 +20,18 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// Network-First: 온라인이면 최신 버전 우선 로드 후 캐시 갱신, 오프라인이면 캐시 사용
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request))
   );
 });
